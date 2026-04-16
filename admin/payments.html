@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payments & Approvals — Admin · Institutional Prime Copy</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="admin-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo">
+      <img src="../images/logo.png" alt="IPC" onerror="this.style.display='none'" />
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Management</div>
+      <a href="clients.html" class="sidebar-link"><span class="icon">👥</span> All Clients</a>
+      <a href="payments.html" class="sidebar-link active"><span class="icon">💳</span> Payments & Approvals</a>
+      <a href="payment-methods.html" class="sidebar-link"><span class="icon">⚙️</span> Payment Methods</a>
+      <div class="sidebar-section-label">Admin</div>
+      <a href="profile.html" class="sidebar-link"><span class="icon">👤</span> My Profile</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-link" id="adminLogoutBtn"><span class="icon">🚪</span> Logout</div>
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">AD</div>
+        <div class="sidebar-user-info"><strong>Admin User</strong><span>admin@ipc.com</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div class="topbar-left">
+        <button class="hamburger-btn" id="hamburgerBtn"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+        <span class="topbar-title">Payments & Approvals</span>
+        <span class="admin-badge">🛡 Admin</span>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-notif">🔔<div class="notif-dot"></div></button>
+        <a href="profile.html"><div class="topbar-avatar">AD</div></a>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-icon gold">💰</div>
+            <div><div class="stat-val">$142.8k</div><div class="stat-name">Total Revenue</div><div class="stat-change up">↑ $12.3k this month</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-icon green">✅</div>
+            <div><div class="stat-val">118</div><div class="stat-name">Approved</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-icon red">⏳</div>
+            <div><div class="stat-val">6</div><div class="stat-name">Pending Review</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="stat-card">
+            <div class="stat-icon blue">📋</div>
+            <div><div class="stat-val">3</div><div class="stat-name">Declined</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- All Payments DataTable -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <span class="admin-card-title">All Payments</span>
+        </div>
+        <div class="admin-card-body">
+          <div class="table-responsive">
+            <table id="paymentsTable" class="table table-hover align-middle w-100">
+              <thead>
+                <tr>
+                  <th>Tx ID</th>
+                  <th>Client</th>
+                  <th>Email</th>
+                  <th>Plan</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Submitted</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-id="p1">
+                  <td style="font-family:monospace;font-size:0.78rem;">#TXN-0127</td>
+                  <td><strong>Amara Osei</strong></td>
+                  <td>amara@trade.ng</td>
+                  <td><span class="badge-gold-soft">12-Month</span></td>
+                  <td><strong>$2,299</strong></td>
+                  <td>Bank Transfer</td>
+                  <td>Apr 14, 2025</td>
+                  <td><span class="badge-warning-soft" id="status-p1">Pending</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-navy rounded-pill px-3" onclick="viewPayment('p1')">View</button>
+                  </td>
+                </tr>
+                <tr data-id="p2">
+                  <td style="font-family:monospace;font-size:0.78rem;">#TXN-0126</td>
+                  <td><strong>Luis Fernandez</strong></td>
+                  <td>luis@fx.com</td>
+                  <td><span class="badge-navy-soft">5-Month</span></td>
+                  <td><strong>$999</strong></td>
+                  <td>Crypto (USDT)</td>
+                  <td>Apr 13, 2025</td>
+                  <td><span class="badge-warning-soft" id="status-p2">Pending</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-navy rounded-pill px-3" onclick="viewPayment('p2')">View</button>
+                  </td>
+                </tr>
+                <tr data-id="p3">
+                  <td style="font-family:monospace;font-size:0.78rem;">#TXN-0125</td>
+                  <td><strong>Priya Sharma</strong></td>
+                  <td>priya@invest.in</td>
+                  <td><span class="badge-gold-soft">12-Month</span></td>
+                  <td><strong>$2,299</strong></td>
+                  <td>Wire Transfer</td>
+                  <td>Apr 12, 2025</td>
+                  <td><span class="badge-warning-soft" id="status-p3">Pending</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-navy rounded-pill px-3" onclick="viewPayment('p3')">View</button>
+                  </td>
+                </tr>
+                <tr data-id="p4">
+                  <td style="font-family:monospace;font-size:0.78rem;">#TXN-0124</td>
+                  <td><strong>John Doe</strong></td>
+                  <td>john@example.com</td>
+                  <td><span class="badge-gold-soft">12-Month</span></td>
+                  <td><strong>$2,299</strong></td>
+                  <td>Bank Transfer</td>
+                  <td>Jan 3, 2025</td>
+                  <td><span class="badge-success-soft" id="status-p4">Approved</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-navy rounded-pill px-3" onclick="viewPayment('p4')">View</button>
+                  </td>
+                </tr>
+                <tr data-id="p5">
+                  <td style="font-family:monospace;font-size:0.78rem;">#TXN-0123</td>
+                  <td><strong>Sarah Williams</strong></td>
+                  <td>sarah@email.com</td>
+                  <td><span class="badge-gold-soft">12-Month</span></td>
+                  <td><strong>$2,299</strong></td>
+                  <td>Crypto (BTC)</td>
+                  <td>Dec 15, 2024</td>
+                  <td><span class="badge-success-soft" id="status-p5">Approved</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-navy rounded-pill px-3" onclick="viewPayment('p5')">View</button>
+                  </td>
+                </tr>
+                <tr data-id="p6">
+                  <td style="font-family:monospace;font-size:0.78rem;">#TXN-0122</td>
+                  <td><strong>Mark Johnson</strong></td>
+                  <td>mark.j@mail.com</td>
+                  <td><span class="badge-navy-soft">5-Month</span></td>
+                  <td><strong>$999</strong></td>
+                  <td>Wire Transfer</td>
+                  <td>Mar 1, 2025</td>
+                  <td><span class="badge-success-soft" id="status-p6">Approved</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-navy rounded-pill px-3" onclick="viewPayment('p6')">View</button>
+                  </td>
+                </tr>
+                <tr data-id="p7">
+                  <td style="font-family:monospace;font-size:0.78rem;">#TXN-0121</td>
+                  <td><strong>Robert Tate</strong></td>
+                  <td>r.tate@mail.com</td>
+                  <td><span class="badge-gold-soft">12-Month</span></td>
+                  <td><strong>$2,299</strong></td>
+                  <td>Bank Transfer</td>
+                  <td>Feb 28, 2025</td>
+                  <td><span class="badge-danger-soft" id="status-p7">Declined</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-navy rounded-pill px-3" onclick="viewPayment('p7')">View</button>
+                  </td>
+                </tr>
+                <tr data-id="p8">
+                  <td style="font-family:monospace;font-size:0.78rem;">#TXN-0120</td>
+                  <td><strong>Emily Chen</strong></td>
+                  <td>e.chen@trade.com</td>
+                  <td><span class="badge-gold-soft">12-Month</span></td>
+                  <td><strong>$2,299</strong></td>
+                  <td>Crypto (USDT)</td>
+                  <td>Feb 10, 2025</td>
+                  <td><span class="badge-success-soft" id="status-p8">Approved</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-navy rounded-pill px-3" onclick="viewPayment('p8')">View</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAYMENT VIEW MODAL ====== -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="paymentModalLabel">💳 Payment Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+
+        <!-- Status alert -->
+        <div id="paymentStatusAlert"></div>
+
+        <!-- Payment info -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #eef0f5;border-radius:10px;overflow:hidden;margin-bottom:20px;">
+          <div style="padding:14px 18px;border-bottom:1px solid #eef0f5;border-right:1px solid #eef0f5;">
+            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#5a6375;margin-bottom:4px;">Transaction ID</div>
+            <div id="modal-txnId" style="font-family:monospace;font-weight:700;color:#1B3A6B;font-size:0.95rem;"></div>
+          </div>
+          <div style="padding:14px 18px;border-bottom:1px solid #eef0f5;">
+            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#5a6375;margin-bottom:4px;">Status</div>
+            <div id="modal-statusBadge"></div>
+          </div>
+          <div style="padding:14px 18px;border-bottom:1px solid #eef0f5;border-right:1px solid #eef0f5;">
+            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#5a6375;margin-bottom:4px;">Client</div>
+            <div id="modal-clientName" style="font-weight:700;color:#1B3A6B;font-size:0.9rem;"></div>
+            <div id="modal-clientEmail" style="font-size:0.78rem;color:#5a6375;"></div>
+          </div>
+          <div style="padding:14px 18px;border-bottom:1px solid #eef0f5;">
+            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#5a6375;margin-bottom:4px;">Plan</div>
+            <div id="modal-plan" style="font-weight:700;color:#1B3A6B;font-size:0.9rem;"></div>
+          </div>
+          <div style="padding:14px 18px;border-right:1px solid #eef0f5;">
+            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#5a6375;margin-bottom:4px;">Amount</div>
+            <div id="modal-amount" style="font-size:1.4rem;font-weight:800;color:#1B3A6B;"></div>
+          </div>
+          <div style="padding:14px 18px;">
+            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#5a6375;margin-bottom:4px;">Payment Method</div>
+            <div id="modal-method" style="font-weight:600;color:#3d4a63;font-size:0.9rem;"></div>
+            <div id="modal-submitted" style="font-size:0.78rem;color:#5a6375;"></div>
+          </div>
+        </div>
+
+        <!-- Proof of payment placeholder -->
+        <div style="border:2px dashed #c0c6d4;border-radius:10px;padding:28px;text-align:center;background:#f9fafc;">
+          <div style="font-size:2rem;margin-bottom:8px;">🧾</div>
+          <div style="font-size:0.88rem;font-weight:600;color:#1B3A6B;margin-bottom:4px;">Proof of Payment</div>
+          <div style="font-size:0.8rem;color:#5a6375;">Payment screenshot / receipt uploaded by client</div>
+          <button class="btn btn-sm btn-navy mt-3 rounded-pill px-4">View Proof</button>
+        </div>
+
+        <!-- Approve/Decline (only shown for pending) -->
+        <div id="approvalActions" style="margin-top:20px;display:none;">
+          <div style="background:#fff8ec;border:1px solid rgba(201,148,26,0.3);border-radius:10px;padding:16px 20px;">
+            <div style="font-size:0.88rem;font-weight:700;color:#a87a12;margin-bottom:6px;">⚠️ Awaiting Your Review</div>
+            <div style="font-size:0.82rem;color:#5a6375;margin-bottom:14px;">Verify the payment proof above before approving. Approving activates the client's plan immediately.</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-success btn-sm rounded-pill px-4" onclick="approvePayment()">✓ Approve Payment</button>
+              <button class="btn btn-outline-danger btn-sm rounded-pill px-4" onclick="declinePayment()">✗ Decline Payment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+$(document).ready(function () {
+  $('#paymentsTable').DataTable({
+    pageLength: 10,
+    order: [[6, 'desc']],
+    columnDefs: [{ orderable: false, targets: 8 }],
+    language: {
+      search: '',
+      searchPlaceholder: 'Search payments…',
+      lengthMenu: 'Show _MENU_ entries',
+      info: 'Showing _START_ to _END_ of _TOTAL_ payments'
+    }
+  });
+});
+
+const paymentData = {
+  p1: { txn: '#TXN-0127', client: 'Amara Osei', email: 'amara@trade.ng', plan: '12-Month — $2,299', amount: '$2,299', method: 'Bank Transfer', submitted: 'Apr 14, 2025', status: 'Pending' },
+  p2: { txn: '#TXN-0126', client: 'Luis Fernandez', email: 'luis@fx.com', plan: '5-Month — $999', amount: '$999', method: 'Crypto (USDT)', submitted: 'Apr 13, 2025', status: 'Pending' },
+  p3: { txn: '#TXN-0125', client: 'Priya Sharma', email: 'priya@invest.in', plan: '12-Month — $2,299', amount: '$2,299', method: 'Wire Transfer', submitted: 'Apr 12, 2025', status: 'Pending' },
+  p4: { txn: '#TXN-0124', client: 'John Doe', email: 'john@example.com', plan: '12-Month — $2,299', amount: '$2,299', method: 'Bank Transfer', submitted: 'Jan 3, 2025', status: 'Approved' },
+  p5: { txn: '#TXN-0123', client: 'Sarah Williams', email: 'sarah@email.com', plan: '12-Month — $2,299', amount: '$2,299', method: 'Crypto (BTC)', submitted: 'Dec 15, 2024', status: 'Approved' },
+  p6: { txn: '#TXN-0122', client: 'Mark Johnson', email: 'mark.j@mail.com', plan: '5-Month — $999', amount: '$999', method: 'Wire Transfer', submitted: 'Mar 1, 2025', status: 'Approved' },
+  p7: { txn: '#TXN-0121', client: 'Robert Tate', email: 'r.tate@mail.com', plan: '12-Month — $2,299', amount: '$2,299', method: 'Bank Transfer', submitted: 'Feb 28, 2025', status: 'Declined' },
+  p8: { txn: '#TXN-0120', client: 'Emily Chen', email: 'e.chen@trade.com', plan: '12-Month — $2,299', amount: '$2,299', method: 'Crypto (USDT)', submitted: 'Feb 10, 2025', status: 'Approved' }
+};
+
+let currentPaymentId = null;
+
+function viewPayment(id) {
+  currentPaymentId = id;
+  const p = paymentData[id];
+  if (!p) return;
+
+  document.getElementById('modal-txnId').textContent = p.txn;
+  document.getElementById('modal-clientName').textContent = p.client;
+  document.getElementById('modal-clientEmail').textContent = p.email;
+  document.getElementById('modal-plan').textContent = p.plan;
+  document.getElementById('modal-amount').textContent = p.amount;
+  document.getElementById('modal-method').textContent = p.method;
+  document.getElementById('modal-submitted').textContent = 'Submitted: ' + p.submitted;
+
+  const statusMap = {
+    'Pending': '<span class="badge-warning-soft">⏳ Pending</span>',
+    'Approved': '<span class="badge-success-soft">✅ Approved</span>',
+    'Declined': '<span class="badge-danger-soft">✗ Declined</span>'
+  };
+  document.getElementById('modal-statusBadge').innerHTML = statusMap[p.status] || p.status;
+
+  const alertMap = {
+    'Approved': '<div class="alert alert-success py-2 mb-3"><strong>✅ Payment approved.</strong> Client plan is active.</div>',
+    'Declined': '<div class="alert alert-danger py-2 mb-3"><strong>✗ Payment declined.</strong> Client was notified.</div>',
+    'Pending': ''
+  };
+  document.getElementById('paymentStatusAlert').innerHTML = alertMap[p.status] || '';
+  document.getElementById('approvalActions').style.display = p.status === 'Pending' ? 'block' : 'none';
+
+  new bootstrap.Modal(document.getElementById('paymentModal')).show();
+}
+
+function approvePayment() {
+  if (!currentPaymentId) return;
+  if (confirm('Approve this payment? This will activate the client\'s plan.')) {
+    paymentData[currentPaymentId].status = 'Approved';
+    document.getElementById('status-' + currentPaymentId).outerHTML = '<span class="badge-success-soft" id="status-' + currentPaymentId + '">Approved</span>';
+    bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
+    showToast('✅ Payment approved. Client plan activated!', 'success');
+  }
+}
+
+function declinePayment() {
+  if (!currentPaymentId) return;
+  const reason = prompt('Reason for declining (optional):');
+  if (reason !== null) {
+    paymentData[currentPaymentId].status = 'Declined';
+    document.getElementById('status-' + currentPaymentId).outerHTML = '<span class="badge-danger-soft" id="status-' + currentPaymentId + '">Declined</span>';
+    bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide();
+    showToast('Payment declined. Client has been notified.', 'danger');
+  }
+}
+</script>
+</body>
+</html>

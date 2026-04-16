@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Methods — Admin · Institutional Prime Copy</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="admin-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo">
+      <img src="../images/logo.png" alt="IPC" onerror="this.style.display='none'" />
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Management</div>
+      <a href="clients.html" class="sidebar-link"><span class="icon">👥</span> All Clients</a>
+      <a href="payments.html" class="sidebar-link"><span class="icon">💳</span> Payments & Approvals</a>
+      <a href="payment-methods.html" class="sidebar-link active"><span class="icon">⚙️</span> Payment Methods</a>
+      <div class="sidebar-section-label">Admin</div>
+      <a href="profile.html" class="sidebar-link"><span class="icon">👤</span> My Profile</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-link" id="adminLogoutBtn"><span class="icon">🚪</span> Logout</div>
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">AD</div>
+        <div class="sidebar-user-info"><strong>Admin User</strong><span>admin@ipc.com</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div class="topbar-left">
+        <button class="hamburger-btn" id="hamburgerBtn"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+        <span class="topbar-title">Payment Methods</span>
+        <span class="admin-badge">🛡 Admin</span>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-notif">🔔<div class="notif-dot"></div></button>
+        <a href="profile.html"><div class="topbar-avatar">AD</div></a>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <div class="row g-4">
+
+        <!-- ADD METHOD FORM -->
+        <div class="col-12 col-xl-4">
+          <div class="admin-card h-100">
+            <div class="admin-card-header">
+              <span class="admin-card-title">➕ Add Payment Method</span>
+            </div>
+            <div class="admin-card-body">
+              <div id="methodFormAlert"></div>
+              <form id="addMethodForm">
+                <input type="hidden" id="editMethodId" value="" />
+
+                <div class="mb-3">
+                  <label class="form-label">Payment Type</label>
+                  <select class="form-select" id="paymentType" required>
+                    <option value="">Select type…</option>
+                    <optgroup label="Cryptocurrency">
+                      <option value="Bitcoin (BTC)">Bitcoin (BTC)</option>
+                      <option value="Ethereum (ETH)">Ethereum (ETH)</option>
+                      <option value="USDT (TRC-20)">USDT (TRC-20)</option>
+                      <option value="USDT (ERC-20)">USDT (ERC-20)</option>
+                      <option value="USDC">USDC</option>
+                      <option value="Litecoin (LTC)">Litecoin (LTC)</option>
+                      <option value="XRP">XRP</option>
+                      <option value="BNB">BNB (BSC)</option>
+                    </optgroup>
+                    <optgroup label="Traditional">
+                      <option value="Bank Transfer">Bank Transfer</option>
+                      <option value="Wire Transfer">Wire Transfer</option>
+                      <option value="Zelle">Zelle</option>
+                      <option value="CashApp">CashApp</option>
+                      <option value="PayPal">PayPal</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <div class="mb-3" id="networkRow">
+                  <label class="form-label">Network / Chain</label>
+                  <select class="form-select" id="networkType">
+                    <option value="">Not applicable</option>
+                    <option value="TRC-20 (Tron)">TRC-20 (Tron)</option>
+                    <option value="ERC-20 (Ethereum)">ERC-20 (Ethereum)</option>
+                    <option value="BEP-20 (BSC)">BEP-20 (BSC)</option>
+                    <option value="Bitcoin Mainnet">Bitcoin Mainnet</option>
+                    <option value="Litecoin Mainnet">Litecoin Mainnet</option>
+                    <option value="XRP Ledger">XRP Ledger</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Wallet / Account Address</label>
+                  <input type="text" class="form-control" id="walletAddress" placeholder="e.g. TRx9a8…address or IBAN / bank details" required />
+                  <div class="form-text" style="font-size:0.78rem;color:#5a6375;">For bank transfers, enter account number or IBAN.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Display Label <span style="color:#5a6375;font-weight:400;">(optional)</span></label>
+                  <input type="text" class="form-control" id="methodLabel" placeholder="e.g. Primary USDT Wallet" />
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label">Status</label>
+                  <select class="form-select" id="methodStatus">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                  </select>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-navy flex-fill" id="submitMethodBtn">Add Method</button>
+                  <button type="button" class="btn btn-outline-secondary" onclick="resetMethodForm()" id="cancelEditBtn" style="display:none;">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- METHODS TABLE -->
+        <div class="col-12 col-xl-8">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <span class="admin-card-title">⚙️ All Payment Methods</span>
+            </div>
+            <div class="admin-card-body">
+              <div class="table-responsive">
+                <table id="methodsTable" class="table table-hover align-middle w-100">
+                  <thead>
+                    <tr>
+                      <th>Type</th>
+                      <th>Network</th>
+                      <th>Address / Account</th>
+                      <th>Label</th>
+                      <th>Status</th>
+                      <th>Last Edited</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="methodsTableBody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ====== EDIT MODAL ====== -->
+<div class="modal fade" id="editMethodModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">✏️ Edit Payment Method</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Payment Type</label>
+          <input type="text" class="form-control" id="edit-type" readonly style="background:#f4f6fb;" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Network / Chain</label>
+          <select class="form-select" id="edit-network">
+            <option value="">Not applicable</option>
+            <option>TRC-20 (Tron)</option>
+            <option>ERC-20 (Ethereum)</option>
+            <option>BEP-20 (BSC)</option>
+            <option>Bitcoin Mainnet</option>
+            <option>Litecoin Mainnet</option>
+            <option>XRP Ledger</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Wallet / Account Address</label>
+          <input type="text" class="form-control" id="edit-address" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Display Label</label>
+          <input type="text" class="form-control" id="edit-label" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="edit-status">
+            <option>Active</option>
+            <option>Inactive</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-navy btn-sm rounded-pill px-4" onclick="saveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== DELETE CONFIRM MODAL ====== -->
+<div class="modal fade" id="deleteMethodModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header" style="background:#d93025;">
+        <h5 class="modal-title" style="color:#fff;">🗑 Delete Method</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter:invert(1);"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <div style="font-size:2.5rem;margin-bottom:12px;">⚠️</div>
+        <p style="font-size:0.92rem;color:#3d4a63;margin-bottom:0;">Are you sure you want to delete <strong id="deleteMethodName"></strong>? This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer justify-content-center gap-2">
+        <button type="button" class="btn btn-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm rounded-pill px-4" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+let methodsData = [
+  { id: 1, type: 'USDT (TRC-20)', network: 'TRC-20 (Tron)', address: 'TRx9a8Kx3NmQ2wJPp7RvLcMnBtYhFs6Zq1', label: 'Primary USDT Wallet', status: 'Active', lastEdited: 'Apr 10, 2025' },
+  { id: 2, type: 'Bitcoin (BTC)', network: 'Bitcoin Mainnet', address: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh', label: 'BTC Cold Wallet', status: 'Active', lastEdited: 'Mar 22, 2025' },
+  { id: 3, type: 'Bank Transfer', network: '', address: 'IBAN: GB82 WEST 1234 5698 7654 32', label: 'UK Bank Account', status: 'Active', lastEdited: 'Feb 14, 2025' },
+  { id: 4, type: 'Ethereum (ETH)', network: 'ERC-20 (Ethereum)', address: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e', label: 'ETH Wallet', status: 'Inactive', lastEdited: 'Jan 5, 2025' }
+];
+let nextId = 5;
+let editingId = null;
+let deletingId = null;
+let dtInstance = null;
+
+function truncateAddress(addr) {
+  if (!addr) return '';
+  if (addr.length <= 20) return addr;
+  return addr.slice(0, 10) + '…' + addr.slice(-8);
+}
+
+function renderTable() {
+  const tbody = document.getElementById('methodsTableBody');
+  tbody.innerHTML = methodsData.map(m => `
+    <tr data-id="${m.id}">
+      <td><strong>${m.type}</strong></td>
+      <td>${m.network || '<span style="color:#c0c6d4">—</span>'}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-family:monospace;font-size:0.8rem;" title="${m.address}">${truncateAddress(m.address)}</span>
+          <button class="copy-btn" onclick="copyToClipboard('${m.address}', this)" title="Copy full address">📋</button>
+        </div>
+      </td>
+      <td>${m.label || '<span style="color:#c0c6d4">—</span>'}</td>
+      <td><span class="${m.status === 'Active' ? 'badge-success-soft' : 'badge-danger-soft'}">${m.status}</span></td>
+      <td style="font-size:0.82rem;">${m.lastEdited}</td>
+      <td>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm btn-navy rounded-pill px-3" onclick="openEdit(${m.id})">✏️ Edit</button>
+          <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="openDelete(${m.id})">🗑</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+
+  // Refresh DataTable
+  if (dtInstance) { dtInstance.destroy(); }
+  dtInstance = $('#methodsTable').DataTable({
+    pageLength: 10,
+    order: [[5, 'desc']],
+    columnDefs: [{ orderable: false, targets: 6 }],
+    language: {
+      search: '',
+      searchPlaceholder: 'Search methods…',
+      lengthMenu: 'Show _MENU_ entries',
+      info: 'Showing _START_ to _END_ of _TOTAL_ methods'
+    }
+  });
+}
+
+// ---- Add method ----
+document.getElementById('addMethodForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const type = document.getElementById('paymentType').value;
+  const network = document.getElementById('networkType').value;
+  const address = document.getElementById('walletAddress').value.trim();
+  const label = document.getElementById('methodLabel').value.trim();
+  const status = document.getElementById('methodStatus').value;
+
+  const now = new Date().toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+  methodsData.push({ id: nextId++, type, network, address, label, status, lastEdited: now });
+  renderTable();
+  this.reset();
+  showToast('✅ Payment method added!', 'success');
+  document.getElementById('methodFormAlert').innerHTML = '<div class="alert alert-success py-2 mb-3">Method added successfully.</div>';
+  setTimeout(() => document.getElementById('methodFormAlert').innerHTML = '', 3000);
+});
+
+// ---- Edit ----
+function openEdit(id) {
+  editingId = id;
+  const m = methodsData.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById('edit-type').value = m.type;
+  document.getElementById('edit-address').value = m.address;
+  document.getElementById('edit-label').value = m.label;
+  document.getElementById('edit-status').value = m.status;
+  // Set network select
+  const netSel = document.getElementById('edit-network');
+  for (let i = 0; i < netSel.options.length; i++) {
+    if (netSel.options[i].value === m.network || netSel.options[i].text === m.network) {
+      netSel.selectedIndex = i; break;
+    }
+  }
+  new bootstrap.Modal(document.getElementById('editMethodModal')).show();
+}
+
+function saveEdit() {
+  if (!editingId) return;
+  const idx = methodsData.findIndex(x => x.id === editingId);
+  if (idx === -1) return;
+  methodsData[idx].network = document.getElementById('edit-network').value;
+  methodsData[idx].address = document.getElementById('edit-address').value.trim();
+  methodsData[idx].label = document.getElementById('edit-label').value.trim();
+  methodsData[idx].status = document.getElementById('edit-status').value;
+  methodsData[idx].lastEdited = new Date().toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+  renderTable();
+  bootstrap.Modal.getInstance(document.getElementById('editMethodModal')).hide();
+  showToast('✅ Payment method updated!', 'success');
+}
+
+// ---- Delete ----
+function openDelete(id) {
+  deletingId = id;
+  const m = methodsData.find(x => x.id === id);
+  if (m) document.getElementById('deleteMethodName').textContent = m.type;
+  new bootstrap.Modal(document.getElementById('deleteMethodModal')).show();
+}
+
+function confirmDelete() {
+  methodsData = methodsData.filter(x => x.id !== deletingId);
+  renderTable();
+  bootstrap.Modal.getInstance(document.getElementById('deleteMethodModal')).hide();
+  showToast('🗑 Payment method deleted.', 'danger');
+}
+
+function resetMethodForm() {
+  document.getElementById('addMethodForm').reset();
+  document.getElementById('editMethodId').value = '';
+  document.getElementById('submitMethodBtn').textContent = 'Add Method';
+  document.getElementById('cancelEditBtn').style.display = 'none';
+  editingId = null;
+}
+
+// Init
+$(document).ready(function() {
+  renderTable();
+});
+</script>
+</body>
+</html>

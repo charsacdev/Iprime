@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — Institutional Prime Copy</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/user.css" />
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="user-wrapper">
+  <aside class="user-sidebar" id="userSidebar">
+    <div class="sidebar-logo">
+      <img src="../images/logo.png" alt="IPC" onerror="this.style.display='none'" />
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><span class="icon">🏠</span> Dashboard</a>
+      <a href="connect-account.html" class="sidebar-link"><span class="icon">🔗</span> Connect Account</a>
+      <a href="plans-billing.html" class="sidebar-link"><span class="icon">💳</span> Plans & Billing</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link active"><span class="icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-link" id="logoutBtn"><span class="icon">🚪</span> Logout</div>
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">JD</div>
+        <div class="sidebar-user-info"><strong>John Doe</strong><span>john@example.com</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="user-main">
+    <div class="user-topbar">
+      <div class="topbar-left">
+        <button class="hamburger-btn" id="hamburgerBtn"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+        <span class="topbar-title">Profile</span>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-notif">🔔<div class="notif-dot"></div></button>
+        <div class="topbar-avatar">JD</div>
+      </div>
+    </div>
+
+    <div class="user-content">
+
+      <div class="row g-4">
+
+        <!-- ============ PROFILE INFO ============ -->
+        <div class="col-12 col-lg-6">
+          <div class="u-card h-100">
+            <div class="u-card-header"><span class="u-card-title">👤 Profile Information</span></div>
+            <div class="u-card-body">
+
+              <!-- Avatar block -->
+              <div style="text-align:center;margin-bottom:24px;">
+                <div class="user-avatar-circle">JD</div>
+                <div style="font-size:1rem;font-weight:700;color:var(--navy);">John Doe</div>
+                <div style="font-size:0.78rem;color:var(--dark-gray);margin-bottom:8px;">john@example.com</div>
+                <span class="badge-gold">12-Month Plan · Active</span>
+              </div>
+
+              <div style="height:1px;background:var(--light-gray);margin-bottom:20px;"></div>
+
+              <div id="profileAlert"></div>
+
+              <form id="profileForm">
+                <div class="form-row mb-3">
+                  <div>
+                    <label class="form-label">First Name</label>
+                    <input type="text" class="form-control" id="firstName" value="John" required />
+                  </div>
+                  <div>
+                    <label class="form-label">Last Name</label>
+                    <input type="text" class="form-control" id="lastName" value="Doe" required />
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-control" id="userEmail" value="john@example.com" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" id="userPhone" value="+1 234 567 8900" />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Country</label>
+                  <select class="form-control" id="userCountry">
+                    <option>United States</option>
+                    <option>United Kingdom</option>
+                    <option>Canada</option>
+                    <option>Australia</option>
+                    <option>South Africa</option>
+                    <option>Nigeria</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label">Trading Experience</label>
+                  <select class="form-control" id="tradingExp">
+                    <option>Less than 1 year</option>
+                    <option selected>1–3 years</option>
+                    <option>3–5 years</option>
+                    <option>5+ years</option>
+                  </select>
+                </div>
+
+                <!-- Info strip -->
+                <div style="background:var(--off-white);border:1px solid var(--light-gray);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:20px;font-size:0.8rem;color:var(--dark-gray);">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>Member since</span><strong style="color:var(--navy);">Jan 2025</strong></div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>Active plan</span><strong style="color:var(--navy);">12-Month</strong></div>
+                  <div style="display:flex;justify-content:space-between;"><span>Plan expires</span><strong style="color:var(--navy);">Jan 3, 2026</strong></div>
+                </div>
+
+                <button type="submit" class="btn-navy btn-block" style="padding:12px;">Save Profile</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ PASSWORD UPDATE ============ -->
+        <div class="col-12 col-lg-6">
+          <div class="u-card h-100">
+            <div class="u-card-header"><span class="u-card-title">🔐 Change Password</span></div>
+            <div class="u-card-body">
+
+              <div style="background:rgba(27,58,107,0.06);border:1px solid rgba(27,58,107,0.12);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:22px;font-size:0.82rem;color:var(--text-mid);line-height:1.6;">
+                🔒 For security, we recommend updating your password every 60 days. Use at least 8 characters with a mix of letters, numbers and symbols.
+              </div>
+
+              <div id="passwordAlert"></div>
+
+              <form id="passwordForm">
+                <!-- Current Password -->
+                <div class="mb-3">
+                  <label class="form-label">Current Password</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="currentPassword" placeholder="Enter current password" required />
+                    <button type="button" class="pw-toggle-btn">👁</button>
+                  </div>
+                </div>
+
+                <!-- New Password -->
+                <div class="mb-3">
+                  <label class="form-label">New Password</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="newPassword" placeholder="At least 8 characters" required />
+                    <button type="button" class="pw-toggle-btn">👁</button>
+                  </div>
+                  <div class="strength-bar-track">
+                    <div class="strength-bar-fill" id="strengthBarFill"></div>
+                  </div>
+                  <span class="strength-label" id="strengthLabel"></span>
+                  <p class="form-hint">Use 8+ characters with uppercase letters, numbers, and symbols.</p>
+                </div>
+
+                <!-- Confirm New Password -->
+                <div class="mb-4">
+                  <label class="form-label">Confirm New Password</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="confirmPassword" placeholder="Repeat new password" required />
+                    <button type="button" class="pw-toggle-btn">👁</button>
+                  </div>
+                  <div id="pwMatchMsg" style="font-size:0.78rem;margin-top:4px;"></div>
+                </div>
+
+                <button type="submit" class="btn-navy btn-block" style="padding:12px;">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+    </div><!-- /user-content -->
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/user.js"></script>
+<script>
+// Profile form
+document.getElementById('profileForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  setTimeout(() => {
+    document.getElementById('profileAlert').innerHTML = '<div class="alert alert-success">✅ Profile updated successfully.</div>';
+    btn.disabled = false; btn.textContent = 'Save Profile';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 900);
+});
+
+// Strength meter
+initPasswordStrength('newPassword', 'strengthBarFill', 'strengthLabel');
+
+// Match check
+document.getElementById('confirmPassword').addEventListener('input', checkMatch);
+document.getElementById('newPassword').addEventListener('input', checkMatch);
+function checkMatch() {
+  const np = document.getElementById('newPassword').value;
+  const cp = document.getElementById('confirmPassword').value;
+  const msg = document.getElementById('pwMatchMsg');
+  if (!cp) { msg.textContent = ''; return; }
+  if (np === cp) { msg.textContent = '✓ Passwords match'; msg.style.color = 'var(--success)'; }
+  else { msg.textContent = '✗ Passwords do not match'; msg.style.color = 'var(--danger)'; }
+}
+
+// Password form
+document.getElementById('passwordForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const np = document.getElementById('newPassword').value;
+  const cp = document.getElementById('confirmPassword').value;
+  const alertBox = document.getElementById('passwordAlert');
+  if (np !== cp) { alertBox.innerHTML = '<div class="alert alert-danger">❌ Passwords do not match.</div>'; return; }
+  if (np.length < 8) { alertBox.innerHTML = '<div class="alert alert-danger">❌ Password must be at least 8 characters.</div>'; return; }
+  const btn = this.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Updating…';
+  setTimeout(() => {
+    alertBox.innerHTML = '<div class="alert alert-success">✅ Password updated successfully.</div>';
+    btn.disabled = false; btn.textContent = 'Update Password';
+    this.reset();
+    document.getElementById('strengthBarFill').style.width = '0%';
+    document.getElementById('strengthLabel').textContent = '';
+    document.getElementById('pwMatchMsg').textContent = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 1000);
+});
+</script>
+</body>
+</html>

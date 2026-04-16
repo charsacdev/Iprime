@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Institutional Prime Copy</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<div class="auth-page">
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-left-content">
+      <div class="logo">
+        <img src="images/logo.png" alt="IPC" onerror="this.style.display='none'" />
+       </div>
+      <h2>Welcome Back</h2>
+      <p>Log in to access your dashboard, monitor connected accounts, and review your plan status.</p>
+      <div class="auth-points">
+        <div class="auth-point">View all connected trading accounts</div>
+        <div class="auth-point">Monitor plan status and duration</div>
+        <div class="auth-point">Connect new accounts anytime</div>
+        <div class="auth-point">Update your profile and settings</div>
+      </div>
+      <div style="margin-top:48px;padding:20px;background:rgba(255,255,255,0.07);border-radius:var(--radius-md);border:1px solid rgba(255,255,255,0.1);">
+        <p style="color:rgba(255,255,255,0.55);font-size:0.82rem;line-height:1.6;">
+          "The IPC platform gives me complete visibility over all my connected accounts. The setup was seamless."
+        </p>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:12px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;color:white;font-size:0.8rem;font-weight:700;">JM</div>
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.6);">James M. · 12-Month Client</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--dark-gray);margin-bottom:28px;">
+        ← Back to home
+      </a>
+      <h2 class="form-title">Sign In</h2>
+      <p class="form-subtitle">Enter your credentials to access your account</p>
+
+      <div id="loginAlert"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" required />
+            <span class="input-icon" data-toggle-pw>👁</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--dark-gray);cursor:pointer;">
+            <input type="checkbox" style="accent-color:var(--navy);" /> Remember me
+          </label>
+          <a href="reset-password.html" style="font-size:0.85rem;color:var(--navy);font-weight:600;">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-navy btn-block btn-lg">Sign In</button>
+      </form>
+
+      <div class="form-divider"><span>or</span></div>
+
+      <div class="form-footer">
+        Don't have an account? <a href="register.html">Create one free</a>
+      </div>
+
+      <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--light-gray);text-align:center;">
+        <a href="admin/login.html" style="font-size:0.8rem;color:var(--dark-gray);">Admin login →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
+    setTimeout(() => {
+      window.location.href = 'user/dashboard.html';
+    }, 1200);
+  });
+</script>
+</body>
+</html>

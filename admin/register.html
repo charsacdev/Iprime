@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Registration — Institutional Prime Copy</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-left" style="background:linear-gradient(135deg,#0d1f3c,#122850);">
+    <div class="auth-left-content">
+      <div class="logo">
+        <img src="../images/logo.png" alt="IPC" onerror="this.style.display='none'" />
+       </div>
+      <h2>Create Admin Account</h2>
+      <p>Admin registration requires a valid admin invite code. Once registered, your account must be approved by a super admin before access is granted.</p>
+      <div class="auth-points">
+        <div class="auth-point">Valid invite code required</div>
+        <div class="auth-point">Super admin approval required</div>
+        <div class="auth-point">All admin accounts are logged</div>
+        <div class="auth-point">Role-based access control</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <a href="login.html" style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--dark-gray);margin-bottom:28px;">← Back to admin login</a>
+      <div style="width:56px;height:56px;border-radius:var(--radius-sm);background:rgba(27,58,107,0.1);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:16px;">🛡</div>
+      <h2 class="form-title">Admin Registration</h2>
+      <p class="form-subtitle">Restricted — invite code required</p>
+
+      <div id="adminRegAlert"></div>
+
+      <form id="adminRegForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-control" placeholder="First name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-control" placeholder="Last name" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Admin Email</label>
+          <input type="email" class="form-control" placeholder="admin@institutionalprimecopy.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrapper">
+            <input type="password" class="form-control" placeholder="At least 12 characters" required />
+            <span class="input-icon" data-toggle-pw>👁</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <div class="input-wrapper">
+            <input type="password" class="form-control" placeholder="Confirm password" required />
+            <span class="input-icon" data-toggle-pw>👁</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Admin Invite Code</label>
+          <input type="text" class="form-control" placeholder="Enter invite code" required />
+          <p class="form-hint">Obtain this from the super administrator</p>
+        </div>
+        <div class="form-group">
+          <div class="checkbox-group">
+            <input type="checkbox" id="adminTerms" required />
+            <label for="adminTerms">I understand this account is for authorised use only and all actions are logged.</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-navy btn-block btn-lg">Register Admin Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  document.getElementById('adminRegForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button');
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+    setTimeout(() => {
+      document.getElementById('adminRegAlert').innerHTML = '<div class="alert alert-success">✅ Registration submitted. Pending super admin approval. You will be notified via email.</div>';
+      btn.textContent = 'Register Admin Account';
+      btn.disabled = false;
+      this.reset();
+    }, 1500);
+  });
+</script>
+</body>
+</html>
